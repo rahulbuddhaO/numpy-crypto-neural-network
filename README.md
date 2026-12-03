@@ -38,7 +38,7 @@ notebooks/Numpy_Crypto.ipynb   full walk-through (run top to bottom)
 scripts/run_pipeline.py        same code as a command-line script
 scripts/make_synthetic_data.py generate fake data to smoke-test the pipeline
 data/README.md                 expected data format
-results/                       comparison table is written here
+results/results.csv            final comparison table
 ```
 
 ## Quick start
@@ -61,7 +61,33 @@ On Google Colab, open the notebook, mount Drive and set `BASE` in the first cell
 
 ## Results
 
-The notebook prints a ranked table of all 12 runs plus the two baselines (columns: `activation, optimiser, mean_excess, median_excess, win_rate, mean_hits, final_lr`). Results depend on the dataset copy and seed, so none are quoted here: run the notebook to reproduce them.
+Walk-forward test over 159 weekly picks (week 52 onward). Excess return is the top-10 basket versus the equal-weighted market; mean hits counts how many of the true top 10 were picked (random ≈ 2). Sorted by median excess return.
+
+| Model | Mean excess | Median excess | Win rate | Mean hits |
+|---|---:|---:|---:|---:|
+| **Random Forest** (baseline) | 0.0604 | 0.0333 | 66.7% | 2.64 |
+| sigmoid + lion | 0.0571 | 0.0332 | 69.8% | 2.60 |
+| sigmoid + sgd | 0.0595 | 0.0307 | 66.0% | 2.72 |
+| **Linear regression** (baseline) | 0.0511 | 0.0299 | 68.5% | 2.59 |
+| tanh + lion | 0.0401 | 0.0267 | 63.5% | 2.24 |
+| sigmoid + adam | 0.0571 | 0.0266 | 66.7% | 2.67 |
+| tanh + sgd | 0.0483 | 0.0233 | 65.4% | 2.45 |
+| tanh + adam | 0.0322 | 0.0223 | 61.6% | 2.23 |
+| leaky_relu + sgd | 0.0396 | 0.0184 | 61.0% | 2.42 |
+| relu + sgd | 0.0386 | 0.0184 | 62.3% | 2.47 |
+| relu + adam | 0.0311 | 0.0136 | 61.0% | 2.25 |
+| leaky_relu + adam | 0.0316 | 0.0102 | 61.0% | 2.23 |
+| leaky_relu + lion | 0.0165 | 0.0081 | 54.7% | 2.26 |
+| relu + lion | 0.0203 | 0.0065 | 52.8% | 2.28 |
+
+Full table including final learned learning rates: [`results/results.csv`](results/results.csv).
+
+**Reading the table**
+
+- Every model beats the market on average, and all land well above the ≈2 random hits.
+- The best neural networks are **competitive with, but do not clearly beat, the baselines**: sigmoid + SGD has the highest mean hits (2.72) and a mean excess of 5.95% against 6.04% for Random Forest; sigmoid + Lion has the best win rate (69.8%) and the second-highest median excess.
+- Sigmoid networks lead across optimisers; ReLU-family networks, especially with Lion, are weakest.
+- The differences between the top models are small relative to weekly noise, and each configuration uses a single seed, so no ranking here is statistically established.
 
 ## Limitations
 
