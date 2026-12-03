@@ -121,10 +121,18 @@ Full table including final learned learning rates: [`results/results.csv`](resul
 
 **Reading the table**
 
+Linear Regression and Random Forest are the baselines; the other twelve rows are the NumPy networks.
+
+| Metric | Best network | Random Forest | Linear regression |
+|---|---:|---:|---:|
+| Win rate | **69.8%** (sigmoid + Lion) | 66.7% | 68.5% |
+| Mean hits | **2.72** (sigmoid + SGD) | 2.64 | 2.59 |
+| Mean excess | 5.95% (sigmoid + SGD) | 6.04% | 5.11% |
+
+- The best networks match or edge both baselines: they beat them on win rate and hits, beat Linear Regression on mean excess, and sit just under Random Forest on mean excess.
 - Every model beats the market on average, and all land well above the ≈2 random hits.
-- The best neural networks are **competitive with, but do not clearly beat, the baselines**: sigmoid + SGD has the highest mean hits (2.72) and a mean excess of 5.95% against 6.04% for Random Forest; sigmoid + Lion has the best win rate (69.8%) and the second-highest median excess.
 - Sigmoid networks lead across optimisers; ReLU-family networks, especially with Lion, are weakest.
-- The differences between the top models are small relative to weekly noise, and each configuration uses a single seed, so no ranking here is statistically established.
+- Differences between the top models are small relative to weekly noise, and each configuration uses a single seed, so no ranking here is statistically established.
 
 ## Limitations
 
