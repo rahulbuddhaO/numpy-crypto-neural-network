@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+# Data is not redistributed - see README
+data/*
+!data/README.md
+data_synthetic/
+nn_data.csv
+results/*
+!results/.gitkeep
