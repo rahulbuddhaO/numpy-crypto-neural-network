@@ -117,6 +117,8 @@ Walk-forward test over 159 weekly picks (week 52 onward). Excess return is the w
 | leaky_relu + lion | 0.0165 | 0.0081 | 54.7% | 2.26 |
 | relu + lion | 0.0203 | 0.0065 | 52.8% | 2.28 |
 
+![Results table](docs/results_table.png)
+
 Full table including final learned learning rates: [`results/results.csv`](results/results.csv).
 
 **Reading the table**

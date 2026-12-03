@@ -1,8 +1,8 @@
 activation,optimiser,mean_excess,median_excess,win_rate,mean_hits,final_lr
-random_forest,-,0.0604,0.0333,0.6667,2.6352,
+-,random_forest,0.0604,0.0333,0.6667,2.6352,
 sigmoid,lion,0.0571,0.0332,0.6981,2.5975,0.0002
 sigmoid,sgd,0.0595,0.0307,0.6604,2.717,0.0
-linear,-,0.0511,0.0299,0.6855,2.5912,
+-,linear,0.0511,0.0299,0.6855,2.5912,
 tanh,lion,0.0401,0.0267,0.6352,2.239,0.0004
 sigmoid,adam,0.0571,0.0266,0.6667,2.673,0.0007
 tanh,sgd,0.0483,0.0233,0.6541,2.4465,0.0008
